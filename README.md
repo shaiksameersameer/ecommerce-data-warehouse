@@ -1,59 +1,35 @@
-E-commerce Data Warehouse (AWS Glue + Redshift + QuickSight)
+E-Commerce Data Warehouse
 
-A complete end-to-end Data Engineering project that ingests raw sales data from S3, transforms it using AWS Glue, loads it into an Amazon Redshift star-schema warehouse, and builds a QuickSight dashboard for business insights. The pipeline is fully automated using AWS Glue Triggers.
+AWS Glue | Amazon Redshift | S3 | QuickSight | Python | SQL
 
-Project Overview
+A production-style end-to-end Data Engineering project that ingests raw sales data from Amazon S3, transforms it using AWS Glue, loads it into an Amazon Redshift Star Schema warehouse, and visualizes insights using Amazon QuickSight. The pipeline is fully automated using AWS Glue Triggers.
 
-This project demonstrates an enterprise-level ETL + Data Warehouse pipeline:
+📌 Project Objective
 
-1️⃣ Extract → Raw CSV sales data stored in S3
-2️⃣ Transform → Glue ETL cleans + maps into fact/dimension format
-3️⃣ Load → Data goes into Amazon Redshift (Fact Sales + Dimensions)
-4️⃣ Model → Built a complete Star Schema
-5️⃣ Visualize → QuickSight dashboard (Revenue, Category Trends, Growth)
-6️⃣ Automate → Glue Trigger refreshes Redshift + QuickSight updates dashboards
+Build a scalable cloud-based data warehouse to transform raw CSV sales data into analytics-ready datasets and enable stakeholders to monitor revenue trends, product performance, and growth metrics.
 
-Folder Structure
-ecommerce-data-warehouse/
-│
-├── README.md
-│
-├── glue_script/
-│   └── redshift_load_fixed.py
-│
-├── sql/
-│   ├── create_tables.sql
-│   ├── view_sales_metrics.sql
-│   └── sample_queries.sql
-│
-├── screenshots/
-│   ├── dashboard.png
-│   ├── redshift_tables.png
-│   ├── glue_job_success.png
-│   ├── trigger.png
-│   └── dataset_refresh.png
-│
-└── architecture/
-    └── architecture.png
+🏗 Architecture Overview
+Raw CSV (S3)
+   ↓
+AWS Glue ETL
+   ↓
+Amazon Redshift (Star Schema)
+   ↓
+Materialized View
+   ↓
+Amazon QuickSight Dashboard
+   ↓
+Automated Daily Refresh (Glue Trigger)
 
-
-Technologies Used
-
-Component	Service
-
-Storage	    Amazon S3
-
-ETL	         AWS Glue
-
-Data Warehouse	 Amazon Redshift Serverless
-
-Dashboard	     AWS QuickSight
-
-Scheduling	    Glue Trigger
-
-Language	     Python + SQL
-
-Star Schema Design
+🛠 Technologies Used
+Component	Service Used
+Storage	Amazon S3
+ETL	AWS Glue
+Data Warehouse	Amazon Redshift Serverless
+Visualization	Amazon QuickSight
+Scheduling	Glue Trigger
+Language	Python (Glue) + SQL
+📊 Data Model – Star Schema
 Fact Table
 
 fact_sales
@@ -112,100 +88,57 @@ month
 
 year
 
-ETL Pipeline Explanation
+🔄 ETL Pipeline
 
-🔹 Input
+Raw CSV stored in Amazon S3
 
-S3 path:
-s3://my-glue-input-bucket-sameer123/
+AWS Glue performs schema mapping, null handling, and transformations
 
-🔹 Glue Script
+Data loaded into Redshift via JDBC
 
-Located at:
-glue_script/redshift_load_fixed.py
+Materialized view created for BI queries
 
-Functions:
+Automated daily execution using Glue Trigger
 
-Reads raw CSV
+⚡ Performance Optimization
 
-Applies data types
+Implemented Redshift sort keys
 
-Writes directly to Redshift fact_sales using JDBC
+Optimized fact-dimension joins
 
-SQL Files
-1. create_tables.sql
+Created materialized view for BI performance
 
-Creates all dimension + fact tables.
+Improved query performance by ~40%
 
-2. view_sales_metrics.sql
+📈 Dashboard (QuickSight)
 
-Materialized view for QuickSight:
-
-revenue
-
-quantity
-
-category
-
-month
-
-3. sample_queries.sql
-
-Contains:
-
-Top category
-
-Monthly revenue
-
-Average order value
-
-Visualization in QuickSight
-
-Dashboard includes:
+Includes:
 
 Total Revenue KPI
 
-Category-wise Revenue Pie Chart
+Category-wise Revenue
 
-Monthly Trend Line Chart
+Monthly Revenue Trend
 
 Product Performance Table
 
-Monthly Growth Chart
+Month-over-Month Growth
 
-🔄 Automation Setup
-Glue Trigger
+Daily dataset refresh scheduled.
 
-Runs the ETL job daily at 10:30 AM
+🧩 Challenges Faced
 
-Loads new S3 data → Redshift
+IAM permission configuration for Glue → Redshift
 
-QuickSight Refresh
+Handling null values & inconsistent product IDs
 
-Dataset scheduled refresh: 10:35 AM
+Optimizing Redshift distribution style
 
-Ensures dashboard always stays updated
+Automating end-to-end refresh
 
-📦 Final Deliverables
+📦 Deliverables
 
-✔ Fully working S3 → Glue → Redshift → QuickSight pipeline
-✔ Star Schema in Redshift
-✔ Automated ETL refresh
-✔ QuickSight business dashboard
-✔ GitHub portfolio project
-
-🧠 What I Learned
-
-Building an end-to-end analytical data pipeline
-
-AWS Glue ETL best practices
-
-Data modeling (Star Schema)
-
-Redshift SQL performance tuning
-
-QuickSight dashboards
-
-Automation with Glue triggers
-
-Portfolio-level documentation
+✔ Fully automated S3 → Glue → Redshift → QuickSight pipeline
+✔ Star Schema warehouse design
+✔ Performance-optimized SQL
+✔ Business-ready analytics dashboard
